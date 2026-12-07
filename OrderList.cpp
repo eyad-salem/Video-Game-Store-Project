@@ -123,10 +123,10 @@ bool OrderList::processReturn(const string &orderID, int qty)
         return target->data.returnItems(qty);
     }
 }
-void OrderList::loadFromFile()
+void OrderList::loadFromFile(const string &filename)
 {
     fstream x;
-    x.open(("orders.txt"), ios::in);
+    x.open(("filename"), ios::in);
     if (x.is_open())
     {
         string l;
@@ -158,10 +158,10 @@ void OrderList::loadFromFile()
     }
     x.close();
 }
-void OrderList::saveToFile() const
+void OrderList::saveToFile(const string &filename) const
 {
     fstream x;
-    x.open(("orders.txt"), ios::out);
+    x.open(("filename"), ios::out);
     if (x.is_open())
     {
         OrderNode *temp = head;

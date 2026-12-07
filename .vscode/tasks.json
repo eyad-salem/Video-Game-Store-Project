@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "cppbuild",
+      "label": "C/C++: g++.exe build project",
+      "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+      "args": [
+        "-fdiagnostics-color=always",
+        "-g",
+        "-std=c++17",
+        "${fileDirname}\\Main.cpp",
+        "${fileDirname}\\Product.cpp",
+        "${fileDirname}\\Customer.cpp",
+        "${fileDirname}\\CustomerList.cpp",
+        "${fileDirname}\\Order.cpp",
+        "${fileDirname}\\OrderList.cpp",
+        "${fileDirname}\\Admin.cpp",
+        "${fileDirname}\\AdminList.cpp",
+        "-o",
+        "${fileDirname}\\Main.exe"
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "detail": "Build all project source files into Main.exe."
+    }
+  ]
+}

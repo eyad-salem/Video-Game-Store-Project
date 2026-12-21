@@ -89,8 +89,8 @@ public:
     void searchByCategory(const string& c) const;
 
     // File Persistence
-    void loadFromFile(const string& filename = "data/products.txt");
-    void saveToFile(const string& filename = "data/products.txt") const;
+    void loadFromFile(const string& filename = "products.txt");
+    void saveToFile(const string& filename = "products.txt") const;
 };
 
 #endif

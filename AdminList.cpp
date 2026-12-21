@@ -3,29 +3,29 @@
 
 using namespace std;
 
-AdminList::AdminList() : head(0), tail(0), count(0) {}
+AdminList::AdminList() : head(nullptr), tail(nullptr), count(0) {}
 
 AdminList::~AdminList() { clear(); }
 
 void AdminList::clear() {
-    while (head != 0) {
+    while (head != nullptr) {
         AdminNode* tmp = head;
         head = head->next;
         delete tmp;
     }
-    tail = 0;
+    tail = nullptr;
     count = 0;
 }
 
 int  AdminList::size() const { return count; }
-bool AdminList::isEmpty() const { return head == 0; }
+bool AdminList::isEmpty() const { return head == nullptr; }
 
 bool AdminList::addAdmin(const Admin& admin) {
-    if (findByID(admin.getAdminID()) != 0) return false;
-    if (findByUsername(admin.getUsername()) != 0) return false;
+    if (findByID(admin.getAdminID()) != nullptr) return false;
+    if (findByUsername(admin.getUsername()) != nullptr) return false;
 
     AdminNode* node = new AdminNode(admin);
-    if (head == 0) head = tail = node;
+    if (head == nullptr) head = tail = node;
     else { tail->next = node; tail = node; }
     ++count;
     return true;
@@ -33,7 +33,7 @@ bool AdminList::addAdmin(const Admin& admin) {
 
 string AdminList::generateID() const {
     int maxNum = 5000;
-    for (AdminNode* cur = head; cur != 0; cur = cur->next) {
+    for (AdminNode* cur = head; cur != nullptr; cur = cur->next) {
         string id = cur->data.getAdminID();
         if (id.size() > 1) {
             try {
@@ -48,21 +48,21 @@ string AdminList::generateID() const {
 }
 
 AdminNode* AdminList::findByID(const string& adminID) const {
-    for (AdminNode* cur = head; cur != 0; cur = cur->next)
+    for (AdminNode* cur = head; cur != nullptr; cur = cur->next)
         if (cur->data.getAdminID() == adminID) return cur;
-    return 0;
+    return nullptr;
 }
 
 AdminNode* AdminList::findByUsername(const string& username) const {
-    for (AdminNode* cur = head; cur != 0; cur = cur->next)
+    for (AdminNode* cur = head; cur != nullptr; cur = cur->next)
         if (cur->data.getUsername() == username) return cur;
-    return 0;
+    return nullptr;
 }
 
 AdminNode* AdminList::signIn(const string& username, const string& password) const {
     AdminNode* node = findByUsername(username);
-    if (node != 0 && node->data.checkPassword(password)) return node;
-    return 0;
+    if (node != nullptr && node->data.checkPassword(password)) return node;
+    return nullptr;
 }
 
 bool AdminList::loadFromFile(const string& filename) {
@@ -93,7 +93,7 @@ bool AdminList::loadFromFile(const string& filename) {
 bool AdminList::saveToFile(const string& filename) const {
     ofstream out(filename.c_str());
     if (!out.is_open()) return false;
-    for (AdminNode* cur = head; cur != 0; cur = cur->next)
+    for (AdminNode* cur = head; cur != nullptr; cur = cur->next)
         out << cur->data.toFileString() << "\n";
     out.close();
     return true;

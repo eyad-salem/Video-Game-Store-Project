@@ -1,12 +1,12 @@
-P5001|The Witcher 3|29.99|15|PC|RPG
-P5002|God of War Ragnarok|59.99|10|PS5|Action
-P5003|Halo Infinite|49.99|8|Xbox|Action
-P5004|Zelda Tears of the Kingdom|69.99|12|Switch|Adventure
-P5005|FIFA 24|59.99|20|Multi-Platform|Sports
-P5006|Elden Ring|59.99|9|Multi-Platform|RPG
-P5007|Spider-Man 2|69.99|7|PS5|Action
-P5008|Forza Horizon 5|39.99|11|Xbox|Sports
-P5009|Mario Kart 8 Deluxe|49.99|14|Switch|Sports
-P5010|DualSense Controller|69.99|25|PS5|Accessory
-P5011|Xbox Wireless Controller|59.99|3|Xbox|Accessory
-P5012|Gaming Headset|39.99|2|Multi-Platform|Accessory
+P5001|Action game|13.00|12|PS5|Action
+P5002|Adventure game|16.00|19|Switch|Adventure
+P5003|Sports game|19.00|26|Multi-Platform|Sports
+P5004|Puzzle game|22.00|9|PC|Puzzle
+P5005|Racing game|25.00|16|Xbox|Racing
+P5006|Strategy game|28.00|23|PC|Strategy
+P5007|Simulation game|31.00|6|PC|Simulation
+P5008|Family game|34.00|13|Switch|Family
+P5009|Gaming controller|37.00|20|PS5|Accessory
+P5010|Headset|40.00|27|Multi-Platform|Accessory
+P5011|Console stand|43.00|10|Xbox|Accessory
+P5012|Charging dock|46.00|17|Switch|Accessory

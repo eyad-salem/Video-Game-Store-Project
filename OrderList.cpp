@@ -158,7 +158,7 @@ void OrderList::loadFromFile(const string &filename)
     }
     else
     {
-        cout << "File is currently closed. Can't access it." << endl;
+        cout << "Could not open " << filename << endl;
     }
     x.close();
 }
@@ -177,7 +177,7 @@ void OrderList::saveToFile(const string &filename) const
     }
     else
     {
-        cout << "File is currently closed. Can't access it." << endl;
+        cout << "Could not open " << filename << endl;
     }
     x.close();
 }

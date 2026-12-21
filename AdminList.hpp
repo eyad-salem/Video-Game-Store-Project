@@ -13,8 +13,8 @@ public:
     Admin data;
     AdminNode* next;
 
-    AdminNode() : data(), next(0) {}
-    explicit AdminNode(const Admin& a) : data(a), next(0) {}
+    AdminNode() : data(), next(nullptr) {}
+    explicit AdminNode(const Admin& a) : data(a), next(nullptr) {}
 };
 
 class AdminList {
@@ -38,7 +38,6 @@ public:
     
     bool addAdmin(const Admin& admin);
 
-    .
     string generateID() const;
 
     AdminNode* findByID(const string& adminID) const;

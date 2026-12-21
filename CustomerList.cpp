@@ -1,7 +1,6 @@
 #include "CustomerList.hpp"
 #include <iostream>
 #include <fstream>
-#include <cstdlib>
 
 CustomerList::CustomerList() : head(nullptr), tail(nullptr) {}
 
@@ -31,8 +30,12 @@ string CustomerList::generateID() const {
     for (CustomerNode* cur = head; cur != nullptr; cur = cur->next) {
         string id = cur->data.getCustomerID();
         if (id.length() > 1) {
-            int num = atoi(id.substr(1).c_str());
-            if (num > maxNum) maxNum = num;
+            try {
+                int num = stoi(id.substr(1));
+                if (num > maxNum) maxNum = num;
+            }
+            catch (...) {
+            }
         }
     }
     return "C" + to_string(maxNum + 1);

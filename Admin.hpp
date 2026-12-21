@@ -3,26 +3,28 @@
 
 #include <string>
 
+using namespace std;
+
 class Admin
 {
 private:
-    std::string adminID;
-    std::string username;
-    std::string password;
+    string adminID;
+    string username;
+    string password;
 
 public:
     Admin();
-    Admin(const std::string &id, const std::string &user, const std::string &pass);
+    Admin(const string &id, const string &user, const string &pass);
 
-    std::string getAdminID() const;
-    std::string getUsername() const;
-    std::string getPassword() const;
+    string getAdminID() const;
+    string getUsername() const;
+    string getPassword() const;
 
-    void setUsername(const std::string &user);
-    void setPassword(const std::string &pass);
+    void setUsername(const string &user);
+    void setPassword(const string &pass);
 
-    bool checkPassword(const std::string &pass) const;
-    std::string toFileString() const;
+    bool checkPassword(const string &pass) const;
+    string toFileString() const;
 };
 
 #endif

@@ -65,19 +65,23 @@ OrderNode *OrderList::findByID(const string &orderID) const
         }
         temp = temp->next;
     }
-    cout << "Order not found!! This ID isn't available." << endl;
     return nullptr;
 }
 
 void OrderList::displayReceipt(const string &customerID) const
 {
     double Totalprice = 0.0;
-    double found = false; // to check if this customer had orders
+    bool found = false; // to check if this customer had orders
     OrderNode *temp = head;
     while (temp != nullptr)
     {
         if (temp->data.getCustomerID() == customerID)
         {
+            if (!found)
+            {
+                cout << "Order     Product   Qty   Price     Returned  Total" << endl;
+                cout << "--------------------------------------------------------" << endl;
+            }
             found = true;
             temp->data.displayReceiptLine();
             Totalprice += temp->data.getTotal();
@@ -86,7 +90,7 @@ void OrderList::displayReceipt(const string &customerID) const
     }
     if (found)
     {
-        cout << "Total Reciept amount : " << Totalprice << endl;
+        cout << "Total Receipt amount : " << Totalprice << endl;
     }
     else
     {
@@ -126,7 +130,7 @@ bool OrderList::processReturn(const string &orderID, int qty)
 void OrderList::loadFromFile(const string &filename)
 {
     fstream x;
-    x.open(("filename"), ios::in);
+    x.open(filename, ios::in);
     if (x.is_open())
     {
         string l;
@@ -161,7 +165,7 @@ void OrderList::loadFromFile(const string &filename)
 void OrderList::saveToFile(const string &filename) const
 {
     fstream x;
-    x.open(("filename"), ios::out);
+    x.open(filename, ios::out);
     if (x.is_open())
     {
         OrderNode *temp = head;

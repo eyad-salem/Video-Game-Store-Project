@@ -1,7 +1,7 @@
 #include "AdminList.hpp"
 #include <fstream>
-#include <cstdlib>
-#include <sstream>
+
+using namespace std;
 
 AdminList::AdminList() : head(0), tail(0), count(0) {}
 
@@ -31,65 +31,67 @@ bool AdminList::addAdmin(const Admin& admin) {
     return true;
 }
 
-std::string AdminList::generateID() const {
+string AdminList::generateID() const {
     int maxNum = 5000;
     for (AdminNode* cur = head; cur != 0; cur = cur->next) {
-        std::string id = cur->data.getAdminID();
+        string id = cur->data.getAdminID();
         if (id.size() > 1) {
-            int n = std::atoi(id.c_str() + 1);
-            if (n > maxNum) maxNum = n;
+            try {
+                int n = stoi(id.substr(1));
+                if (n > maxNum) maxNum = n;
+            }
+            catch (...) {
+            }
         }
     }
-    std::ostringstream oss;
-    oss << "A" << (maxNum + 1);
-    return oss.str();
+    return "A" + to_string(maxNum + 1);
 }
 
-AdminNode* AdminList::findByID(const std::string& adminID) const {
+AdminNode* AdminList::findByID(const string& adminID) const {
     for (AdminNode* cur = head; cur != 0; cur = cur->next)
         if (cur->data.getAdminID() == adminID) return cur;
     return 0;
 }
 
-AdminNode* AdminList::findByUsername(const std::string& username) const {
+AdminNode* AdminList::findByUsername(const string& username) const {
     for (AdminNode* cur = head; cur != 0; cur = cur->next)
         if (cur->data.getUsername() == username) return cur;
     return 0;
 }
 
-AdminNode* AdminList::signIn(const std::string& username, const std::string& password) const {
+AdminNode* AdminList::signIn(const string& username, const string& password) const {
     AdminNode* node = findByUsername(username);
     if (node != 0 && node->data.checkPassword(password)) return node;
     return 0;
 }
 
-bool AdminList::loadFromFile(const std::string& filename) {
-    std::ifstream in(filename.c_str());
+bool AdminList::loadFromFile(const string& filename) {
+    ifstream in(filename.c_str());
     if (!in.is_open()) return false;
 
     clear();
-    std::string line;
-    while (std::getline(in, line)) {
+    string line;
+    while (getline(in, line)) {
         if (!line.empty() && line[line.size() - 1] == '\r') line.erase(line.size() - 1);
         if (line.empty()) continue;
 
         // split into exactly 3 fields: adminID|username|password
-        std::string::size_type p1 = line.find('|');
-        if (p1 == std::string::npos) continue;
-        std::string::size_type p2 = line.find('|', p1 + 1);
-        if (p2 == std::string::npos) continue;
+        string::size_type p1 = line.find('|');
+        if (p1 == string::npos) continue;
+        string::size_type p2 = line.find('|', p1 + 1);
+        if (p2 == string::npos) continue;
 
-        std::string id = line.substr(0, p1);
-        std::string user = line.substr(p1 + 1, p2 - p1 - 1);
-        std::string pass = line.substr(p2 + 1);
+        string id = line.substr(0, p1);
+        string user = line.substr(p1 + 1, p2 - p1 - 1);
+        string pass = line.substr(p2 + 1);
         addAdmin(Admin(id, user, pass));
     }
     in.close();
     return true;
 }
 
-bool AdminList::saveToFile(const std::string& filename) const {
-    std::ofstream out(filename.c_str());
+bool AdminList::saveToFile(const string& filename) const {
+    ofstream out(filename.c_str());
     if (!out.is_open()) return false;
     for (AdminNode* cur = head; cur != 0; cur = cur->next)
         out << cur->data.toFileString() << "\n";

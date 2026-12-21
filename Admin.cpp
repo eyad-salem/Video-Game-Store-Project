@@ -1,22 +1,24 @@
 #include "Admin.hpp"
 
+using namespace std;
+
 Admin::Admin() : adminID(""), username(""), password("") {}
 
-Admin::Admin(const std::string& id, const std::string& user, const std::string& pass)
+Admin::Admin(const string& id, const string& user, const string& pass)
     : adminID(id), username(user), password(pass) {
 }
 
-std::string Admin::getAdminID() const { return adminID; }
-std::string Admin::getUsername() const { return username; }
-std::string Admin::getPassword() const { return password; }
+string Admin::getAdminID() const { return adminID; }
+string Admin::getUsername() const { return username; }
+string Admin::getPassword() const { return password; }
 
-void Admin::setUsername(const std::string& user) { username = user; }
-void Admin::setPassword(const std::string& pass) { password = pass; }
+void Admin::setUsername(const string& user) { username = user; }
+void Admin::setPassword(const string& pass) { password = pass; }
 
-bool Admin::checkPassword(const std::string& pass) const {
+bool Admin::checkPassword(const string& pass) const {
     return password == pass;
 }
 
-std::string Admin::toFileString() const {
+string Admin::toFileString() const {
     return adminID + "|" + username + "|" + password;
 }

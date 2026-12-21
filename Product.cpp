@@ -92,7 +92,7 @@ void Product::display() const
 {
     cout << left
          << setw(8) << productID
-         << setw(22) << name
+         << setw(28) << name
          << setw(10) << fixed << setprecision(2) << price
          << setw(8) << stock
          << setw(16) << platform
@@ -143,12 +143,12 @@ void ProductList::printTableHeader() const
 {
     cout << left
          << setw(8) << "ID"
-         << setw(22) << "Name"
+         << setw(28) << "Name"
          << setw(10) << "Price"
          << setw(8) << "Stock"
          << setw(16) << "Platform"
          << setw(15) << "Category" << "\n";
-    cout << string(79, '-') << "\n";
+    cout << string(85, '-') << "\n";
 }
 
 void ProductList::addProduct(const Product &p)

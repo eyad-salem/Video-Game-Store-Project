@@ -5,6 +5,8 @@
 #include <string>
 #include "Admin.hpp"
 
+using namespace std;
+
 // Singly linked list node (next pointer only)
 class AdminNode {
 public:
@@ -37,17 +39,17 @@ public:
     bool addAdmin(const Admin& admin);
 
     // Next free ID: A5001, A5002, ...
-    std::string generateID() const;
+    string generateID() const;
 
-    AdminNode* findByID(const std::string& adminID) const;
-    AdminNode* findByUsername(const std::string& username) const;
+    AdminNode* findByID(const string& adminID) const;
+    AdminNode* findByUsername(const string& username) const;
 
     // Returns the matching node, or NULL (0) on bad credentials
-    AdminNode* signIn(const std::string& username, const std::string& password) const;
+    AdminNode* signIn(const string& username, const string& password) const;
 
     // Both return true on success. Default file: admins.txt
-    bool loadFromFile(const std::string& filename = "admins.txt");
-    bool saveToFile(const std::string& filename = "admins.txt") const;
+    bool loadFromFile(const string& filename = "admins.txt");
+    bool saveToFile(const string& filename = "admins.txt") const;
 };
 
 #endif

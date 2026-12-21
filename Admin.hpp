@@ -2,6 +2,7 @@
 #define ADMIN_HPP
 
 #include <string>
+#include "Product.hpp"
 
 using namespace std;
 
@@ -25,6 +26,9 @@ public:
 
     bool checkPassword(const string &pass) const;
     string toFileString() const;
+    static void addProduct(ProductList& products);
+    static void adjustProduct(ProductList& products);
+    static void deleteProduct(ProductList& products);
 };
 
 #endif

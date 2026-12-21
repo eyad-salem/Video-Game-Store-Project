@@ -7,7 +7,7 @@
 
 using namespace std;
 
-// Singly linked list node (next pointer only)
+
 class AdminNode {
 public:
     Admin data;
@@ -20,10 +20,10 @@ public:
 class AdminList {
 private:
     AdminNode* head;
-    AdminNode* tail;   // O(1) append (still a singly linked list)
+    AdminNode* tail;   
     int count;
 
-    // non-copyable (owns raw nodes)
+    
     AdminList(const AdminList&);
     AdminList& operator=(const AdminList&);
 
@@ -35,19 +35,19 @@ public:
     int  size() const;
     bool isEmpty() const;
 
-    // Returns false if adminID or username already exists
+    
     bool addAdmin(const Admin& admin);
 
-    // Next free ID: A5001, A5002, ...
+    .
     string generateID() const;
 
     AdminNode* findByID(const string& adminID) const;
     AdminNode* findByUsername(const string& username) const;
 
-    // Returns the matching node, or NULL (0) on bad credentials
+   
     AdminNode* signIn(const string& username, const string& password) const;
 
-    // Both return true on success. Default file: admins.txt
+    
     bool loadFromFile(const string& filename = "admins.txt");
     bool saveToFile(const string& filename = "admins.txt") const;
 };

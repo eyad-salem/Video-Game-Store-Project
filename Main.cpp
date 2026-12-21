@@ -218,6 +218,15 @@ void adminMenu(const string &adminusername, ProductList &products, CustomerList 
             string newID = customer.addCustomer(name, pass);
             cout << "Added a new Customer !! Their ID : " << newID << endl;
             break;
+        case 5:
+            Admin::addProduct(products);
+            break;
+        case 6:
+            Admin::adjustProduct(products);
+            break;
+        case 7:
+            Admin::deleteProduct(products);
+            break;
         }
         case 0:
             break;

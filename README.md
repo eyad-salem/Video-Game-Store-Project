@@ -235,7 +235,6 @@ Video-Game-Store-Project/
 
 ## Team
 
-Built by Group 50, Faculty of Engineering, Ain Shams University.
 
 | Member | Part |
 | --- | --- |
